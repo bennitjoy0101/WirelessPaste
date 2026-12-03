@@ -20,3 +20,10 @@ Thumbs.db
 # Signing files
 *.jks
 *.keystore
+.gradle/
+.idea/
+**/build/
+local.properties
+.kotlin/
+*.jks
+*.keystore
