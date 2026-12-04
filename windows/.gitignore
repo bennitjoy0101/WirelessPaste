@@ -1,0 +1,59 @@
+
+# Visual Studio user settings
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]RM/
+[Aa]RM64/
+
+# Temporary files
+*.tmp
+*.log
+*.cache
+
+# Compiled binaries
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.obj
+*.lib
+
+# NuGet packages
+packages/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Visual Studio
+.vs/
+
+# Build output
+**/bin/
+**/obj/
+
+# Generated Windows packages
+**/AppPackages/
+**/BundleArtifacts/
+
+# User-specific files
+*.user
+*.suo
+
+# Temporary files
+*.log
+*.tmp
+**/AppPackages/
+**/BundleArtifacts/
+*.pfx

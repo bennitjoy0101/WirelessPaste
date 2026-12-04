@@ -1,0 +1,150 @@
+<Window
+    x:Class="paste.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Padding="24" RowSpacing="16" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <StackPanel Grid.Row="0" Spacing="2">
+            <TextBlock Text="Wireless Paste"
+                       FontSize="22"
+                       FontWeight="SemiBold" />
+            <TextBlock Text="Bluetooth clipboard receiver"
+                       FontSize="13"
+                       Opacity="0.6" />
+        </StackPanel>
+
+        <!-- Status card -->
+        <Border Grid.Row="1"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                CornerRadius="10"
+                Padding="16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Ellipse x:Name="StatusDot"
+                         Grid.Column="0"
+                         Width="10"
+                         Height="10"
+                         Fill="#9CA3AF"
+                         VerticalAlignment="Center" />
+
+                <StackPanel Grid.Column="1"
+                            Margin="12,0,0,0"
+                            VerticalAlignment="Center"
+                            Spacing="1">
+                    <TextBlock x:Name="StatusText"
+                               Text="Starting…"
+                               FontSize="15"
+                               FontWeight="SemiBold" />
+                    <TextBlock x:Name="StatusDetailText"
+                               Text=""
+                               FontSize="12"
+                               Opacity="0.6"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+
+                <Button x:Name="RestartServerButton"
+                        Grid.Column="2"
+                        Content="Restart"
+                        VerticalAlignment="Center"
+                        Click="RestartServerButton_Click" />
+            </Grid>
+        </Border>
+
+        <!-- Last received text preview -->
+        <Grid Grid.Row="2" RowSpacing="6">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0"
+                       Text="LAST RECEIVED"
+                       FontSize="11"
+                       FontWeight="SemiBold"
+                       Opacity="0.5" />
+
+            <Border Grid.Row="1"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    CornerRadius="10"
+                    Padding="16">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <TextBlock x:Name="LastReceivedText"
+                               Text="Nothing received yet."
+                               TextWrapping="Wrap"
+                               FontFamily="Consolas"
+                               FontSize="13"
+                               Opacity="0.85" />
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- Last sent (local clipboard) preview -->
+        <Grid Grid.Row="3" RowSpacing="6">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           Text="LAST SENT (THIS PC'S CLIPBOARD)"
+                           FontSize="11"
+                           FontWeight="SemiBold"
+                           Opacity="0.5" />
+
+                <TextBlock x:Name="SentStatusText"
+                           Grid.Column="1"
+                           Text="Idle"
+                           FontSize="11"
+                           FontWeight="SemiBold"
+                           Opacity="0.6" />
+            </Grid>
+
+            <Border Grid.Row="1"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    CornerRadius="10"
+                    Padding="16">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <TextBlock x:Name="LastSentText"
+                               Text="Clipboard is empty."
+                               TextWrapping="Wrap"
+                               FontFamily="Consolas"
+                               FontSize="13"
+                               Opacity="0.85" />
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- Footer hint -->
+        <TextBlock Grid.Row="4"
+                    Text="Closing this window keeps Wireless Paste running in the system tray. Use the tray icon to exit."
+                    FontSize="12"
+                    Opacity="0.5"
+                    TextWrapping="Wrap" />
+
+    </Grid>
+
+</Window>
